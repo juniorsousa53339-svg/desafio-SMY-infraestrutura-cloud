@@ -24,9 +24,9 @@ Propor, estruturar e documentar uma infraestrutura de homologação na **AWS** p
 - `uso-ia/` — Histórico de prompts, relatórios e uso de Inteligência Artificial.
 
 ## 🚀 Status Atual
-- **Etapa 1:** Organização inicial do repositório, configuração dos agentes de IA e estruturação dos pacotes concluída.
-- **Etapa 2:** Arquitetura base de homologação definida e documentada. O diagrama visual ainda será elaborado.
-- Próximo passo: concluir o diagrama e iniciar o desenho dos módulos Terraform.
+- **Etapa 1 a 7:** Organização, arquitetura, código Terraform (VPC, EKS, RDS, ECR, SGs), manifests Kubernetes com ALB e Ingress, workflows CI/CD (OIDC) e monitoramento (Prometheus/Grafana) concluídos.
+- **Etapa 8 e 9:** Guia de aplicação (`documentacao/aplicacao/`) e Relato de Utilização da IA (`uso-ia/relatorios/`) concluídos.
+- **Etapa 10:** Projeto pronto para revisão final e entrega.
 
 ---
 🤖 Gerenciado com auxílio de IA estruturada para o desafio Sym.

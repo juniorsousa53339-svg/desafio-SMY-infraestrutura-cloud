@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-java-tomcat-ingress
+  namespace: homologacao
+  labels:
+    app: api-java-tomcat
+  annotations:
+    # O AWS Load Balancer Controller deve estar instalado no cluster.
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    # Endpoint de health check de exemplo; ajustar junto com a API real.
+    alb.ingress.kubernetes.io/healthcheck-path: /
+spec:
+  ingressClassName: alb
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: api-java-tomcat-svc
+            port:
+              name: http

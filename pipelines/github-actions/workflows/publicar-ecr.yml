@@ -1,0 +1,56 @@
+# Template de workflow. Para execução pelo GitHub, copie para .github/workflows/.
+# A publicação é manual e usa um environment protegido para exigir aprovação.
+name: Build e publicação no ECR
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacao:
+        description: Digite PUBLICAR para confirmar a publicação da imagem de exemplo
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  # Configurar em Settings > Secrets and variables > Actions > Variables.
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  publicar:
+    name: Construir e publicar imagem
+    if: ${{ inputs.confirmacao == 'PUBLICAR' }}
+    runs-on: ubuntu-latest
+    # Criar este environment no GitHub e configurar required reviewers.
+    # O nome do environment é apenas uma proteção do GitHub, não um ambiente AWS.
+    environment: homologacao
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar credenciais AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          role-session-name: github-actions-ecr
+
+      - name: Autenticar no Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Construir e publicar imagem de exemplo
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        run: |
+          docker build \
+            --file pipelines/github-actions/Dockerfile.exemplo \
+            --tag "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" \
+            .
+          docker push "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+          echo "Imagem publicada com a tag imutável: $IMAGE_TAG"

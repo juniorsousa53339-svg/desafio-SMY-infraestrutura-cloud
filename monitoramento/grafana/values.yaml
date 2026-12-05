@@ -1,0 +1,34 @@
+# Valores iniciais para o chart grafana/grafana.
+# Proposta de homologação: o chart deve ser instalado dentro do EKS.
+# A senha não fica neste arquivo.
+
+service:
+  type: ClusterIP
+
+persistence:
+  enabled: true
+  size: 2Gi
+
+admin:
+  existingSecret: grafana-admin
+  userKey: admin-user
+  passwordKey: admin-password
+
+sidecar:
+  dashboards:
+    enabled: false
+  datasources:
+    enabled: false
+
+dashboards: {}
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus-server.monitoramento.svc.cluster.local
+        isDefault: true
+        editable: false

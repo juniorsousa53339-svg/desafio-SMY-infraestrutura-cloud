@@ -35,3 +35,57 @@ module "vpc" {
     Componente = "vpc"
   }
 }
+
+module "eks" {
+  source  = "terraform-aws-modules/eks/aws"
+  version = "~> 20.0"
+
+  cluster_name    = "desafio-esmy-homologacao"
+  cluster_version = var.eks_cluster_version
+
+  cluster_endpoint_public_access = true
+
+  enable_cluster_creator_admin_permissions = true
+
+  vpc_id     = module.vpc.vpc_id
+  subnet_ids = module.vpc.private_subnets
+
+  cluster_addons = {
+    coredns = {
+      most_recent = true
+    }
+
+    kube-proxy = {
+      most_recent = true
+    }
+
+    vpc-cni = {
+      most_recent = true
+    }
+  }
+
+  eks_managed_node_groups = {
+    homologacao = {
+      name           = "homologacao"
+      instance_types = var.eks_node_instance_types
+
+      min_size     = var.eks_node_min_size
+      desired_size = var.eks_node_desired_size
+      max_size     = var.eks_node_max_size
+
+      subnet_ids = module.vpc.private_subnets
+
+      vpc_security_group_ids = [
+        aws_security_group.application.id
+      ]
+
+      labels = {
+        ambiente = "homologacao"
+      }
+    }
+  }
+
+  tags = {
+    Componente = "eks"
+  }
+}

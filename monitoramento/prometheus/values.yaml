@@ -1,0 +1,40 @@
+# Valores iniciais para o chart prometheus-community/prometheus.
+# Proposta de homologação: o chart deve ser instalado dentro do EKS.
+# Não representa uma instalação já executada.
+
+server:
+  retention: 7d
+  persistentVolume:
+    enabled: true
+    size: 8Gi
+  service:
+    type: ClusterIP
+
+serverFiles:
+  prometheus.yml:
+    global:
+      scrape_interval: 30s
+      evaluation_interval: 30s
+    rule_files:
+      - /etc/config/recording_rules.yml
+      - /etc/config/alerting_rules.yml
+    scrape_configs:
+      - job_name: prometheus
+        static_configs:
+          - targets:
+              - localhost:9090
+      # Quando a API tiver um endpoint de métricas definido, adicionar aqui
+      # um job compatível com o caminho e a porta reais, por exemplo:
+      # - job_name: api-java-tomcat
+      #   metrics_path: /actuator/prometheus
+      #   static_configs:
+      #     - targets: [api-java-tomcat-svc.homologacao.svc.cluster.local:80]
+
+alertmanager:
+  enabled: false
+
+kube-state-metrics:
+  enabled: false
+
+prometheus-node-exporter:
+  enabled: false

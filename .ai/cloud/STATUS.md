@@ -12,7 +12,7 @@
 
 ## Etapa atual
 
-**Etapa 2 — Estudo e definição da arquitetura**, em andamento. A arquitetura base da homologação foi definida e documentada. O diagrama visual ainda será elaborado no Excalidraw.
+**Etapa 10 — Revisão final do repositório**, em andamento. A infraestrutura Terraform, os manifests Kubernetes, as propostas de CI/CD, o monitoramento, o guia de aplicação e o relato de uso de IA foram concluídos.
 
 ## O que já foi feito
 
@@ -29,9 +29,7 @@
 
 ## O que ainda não foi feito
 
-- Diagrama visual da arquitetura no Excalidraw.
-- Código Terraform funcional.
-- Revisão final dos manifests Kubernetes com a arquitetura RDS e ALB.
+- Apenas a revisão final integrada e o comando opcional de commit pelo usuário.
 - Workflows funcionais do GitHub Actions.
 - Configuração completa de Prometheus e Grafana.
 - Guia final de aplicação e validação.
@@ -56,4 +54,4 @@
 
 ## Próximo passo recomendado
 
-Discutir a arquitetura da homologação com o usuário e o Mentor antes de criar Terraform. Começar pela topologia da VPC e comparar as alternativas de rede e banco de dados.
+Revisar o repositório completo e efetuar os commits finais conforme autorização do usuário.

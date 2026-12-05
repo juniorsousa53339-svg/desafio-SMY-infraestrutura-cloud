@@ -1,0 +1,7 @@
+# Imagem representativa para o desafio; não contém a API real.
+FROM tomcat:9.0-jdk17-temurin
+
+LABEL org.opencontainers.image.title="api-java-tomcat-exemplo" \
+      org.opencontainers.image.description="Imagem didática de homologação para o desafio"
+
+EXPOSE 8080

@@ -24,3 +24,16 @@ database_private_subnets = [
   "10.0.21.0/24",
   "10.0.22.0/24"
 ]
+
+# Configurações do RDS de homologação.
+rds_engine_version           = "16.3"
+rds_instance_class           = "db.t3.micro"
+rds_database_name            = "appdb"
+rds_master_username          = "app_admin"
+rds_allocated_storage        = 20
+rds_max_allocated_storage    = 50
+rds_backup_retention_period  = 7
+
+# Exemplo didático: substitua localmente por uma senha temporária e segura.
+# Nunca versione uma senha real neste arquivo ou em terraform.tfvars.
+rds_master_password = "TROQUE_LOCALMENTE_NAO_EH_CREDENCIAL"

@@ -6,6 +6,8 @@ metadata:
 data:
   SPRING_PROFILES_ACTIVE: "homologacao"
   SERVER_PORT: "8080"
-  DB_HOST: "postgres-db.homologacao.svc.cluster.local"
+  # Substituir pelo endpoint DNS privado do Amazon RDS antes da aplicação.
+  DB_HOST: "REPLACE_WITH_RDS_ENDPOINT"
   DB_PORT: "5432"
-  DB_NAME: "sym_homol"
+  # Substituir pelo nome do banco criado no Amazon RDS.
+  DB_NAME: "REPLACE_WITH_RDS_DATABASE_NAME"

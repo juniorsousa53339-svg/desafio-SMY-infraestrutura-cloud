@@ -1,0 +1,53 @@
+# Template de workflow. Para execução pelo GitHub, copie para .github/workflows/.
+# Este arquivo não usa credenciais AWS e não faz deploy.
+name: Validação
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Terraform e Kubernetes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      # A action instala o Terraform no runner. Assim a validação é executada
+      # somente em um ambiente que possui a ferramenta disponível, sem exigir
+      # Terraform na máquina do desenvolvedor.
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.6
+
+      - name: Verificar formatação Terraform
+        working-directory: infraestrutura/terraform
+        run: terraform fmt -check -recursive
+
+      - name: Inicializar Terraform sem backend
+        working-directory: infraestrutura/terraform/environments/homologacao
+        run: terraform init -backend=false -input=false
+
+      - name: Validar configuração Terraform
+        working-directory: infraestrutura/terraform/environments/homologacao
+        run: terraform validate
+
+      # O kubeconform valida os YAMLs offline, sem consultar um API Server.
+      # Isso verifica a estrutura contra os schemas Kubernetes, mas não substitui
+      # uma validação contra a versão real do servidor EKS.
+      - name: Validar estrutura dos manifests Kubernetes
+        uses: docker://ghcr.io/yannh/kubeconform:latest
+        with:
+          args: >-
+            -strict
+            -summary
+            -kubernetes-version 1.31.0
+            kubernetes/manifests/*.yaml
