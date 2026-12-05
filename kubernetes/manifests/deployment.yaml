@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-java-tomcat
+  namespace: homologacao
+  labels:
+    app: api-java-tomcat
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api-java-tomcat
+  template:
+    metadata:
+      labels:
+        app: api-java-tomcat
+    spec:
+      containers:
+      - name: tomcat-app
+        image: tomcat:9.0-jdk11-openjdk-slim # Exemplo de imagem base Java/Tomcat
+        ports:
+        - containerPort: 8080
+          name: http
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 5
+        envFrom:
+        - configMapRef:
+            name: app-config
+        - secretRef:
+            name: app-secret

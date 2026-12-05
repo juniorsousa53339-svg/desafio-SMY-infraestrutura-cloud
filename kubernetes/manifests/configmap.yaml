@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: homologacao
+data:
+  SPRING_PROFILES_ACTIVE: "homologacao"
+  SERVER_PORT: "8080"
+  DB_HOST: "postgres-db.homologacao.svc.cluster.local"
+  DB_PORT: "5432"
+  DB_NAME: "sym_homol"
