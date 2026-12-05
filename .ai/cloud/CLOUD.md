@@ -28,12 +28,14 @@ Desenvolver e documentar uma arquitetura de homologação robusta, segura e esca
 - **Controle de Versão:** Git / GitHub
 
 ## 5. Entregas Esperadas
-1. Documentação de Arquitetura e Diagramas.
-2. Módulos e configurações Terraform para a infraestrutura base (VPC, EKS, banco de dados, rede).
-3. Manifests Kubernetes (Deployment, Service, ConfigMap, Secrets, Probes) para a aplicação Java/Tomcat.
-4. Configurações e diretrizes de monitoramento (Prometheus/Grafana).
-5. Documentação de aplicação e guia de execução para testes.
-6. Relato de utilização de Inteligência Artificial durante o desafio.
+Conforme o documento oficial do desafio, o repositório deve conter:
+1. Desenho da solução em texto; diagrama visual é opcional.
+2. Código de infraestrutura como código (Terraform ou tecnologia equivalente).
+3. Manifests Kubernetes para executar o Tomcat no contexto da solução.
+4. Relato breve de utilização de IA, incluindo prompts, ajustes e decisões do candidato.
+5. Instruções para outra pessoa tentar aplicar o trabalho, incluindo o que falta ou ficou de fora.
+
+Como itens adicionais, caso haja tempo, podem ser incluídos pipeline GitHub Actions, monitoramento com Prometheus/Grafana, automações e scripts. Eles não devem prejudicar a entrega dos itens principais.
 
 ## 6. Limitações do Desafio
 - Não há exigência de criação de conta AWS real ou deploy em produção.

@@ -12,7 +12,8 @@ Propor, estruturar e documentar uma infraestrutura de homologação na **AWS** p
 - Automação com GitHub Actions.
 
 ## 📂 Estrutura de Diretórios
-- `.ai/` — Contexto geral (`CLOUD.md`), regras (`RULES.md`) e agentes de IA (`mentor.md`, `revisor.md`).
+- `CLAUDE.md` — Instruções persistentes para novas sessões de IA e resumo operacional do projeto.
+- `.ai/` — Contexto geral (`CLOUD.md`), regras (`RULES.md`), status (`STATUS.md`) e agentes de IA (`mentor.md`, `revisor.md`).
 - `arquitetura/` — Documentação e diagramas arquiteturais.
 - `infraestrutura/` — Código Terraform (módulos e ambiente de homologação).
 - `kubernetes/` — Manifests Kubernetes (Deployment, Service, ConfigMap, Secrets, Namespace).
