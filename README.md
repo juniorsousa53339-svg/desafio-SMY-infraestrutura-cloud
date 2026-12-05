@@ -25,7 +25,8 @@ Propor, estruturar e documentar uma infraestrutura de homologação na **AWS** p
 
 ## 🚀 Status Atual
 - **Etapa 1:** Organização inicial do repositório, configuração dos agentes de IA e estruturação dos pacotes concluída.
-- Próxima etapa: Estudo e definição da arquitetura (VPC, EKS, banco de dados).
+- **Etapa 2:** Arquitetura base de homologação definida e documentada. O diagrama visual ainda será elaborado.
+- Próximo passo: concluir o diagrama e iniciar o desenho dos módulos Terraform.
 
 ---
 🤖 Gerenciado com auxílio de IA estruturada para o desafio Sym.

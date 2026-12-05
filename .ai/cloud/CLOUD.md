@@ -71,8 +71,14 @@ O projeto é executado em 10 etapas sequenciais, com validação e discussão em
 - Uso de Amazon EKS para gerenciar os containers Kubernetes.
 - Uso de Terraform para provisionamento declarativo da infraestrutura AWS.
 - Uso de Prometheus e Grafana para observabilidade.
+- VPC com duas Availability Zones, sub-redes públicas e privadas e uma NAT Gateway.
+- Application Load Balancer como entrada externa da API.
+- Amazon RDS PostgreSQL em sub-redes privadas, usando Single-AZ na homologação.
+- Amazon ECR para armazenar a imagem da aplicação.
+- GitHub Actions para o fluxo de entrega.
+- Prometheus e Grafana executados no EKS.
 
 ## 10. Decisões Pendentes (Para Discussão)
-- Topologia exata de rede da VPC (quantidade de sub-redes públicas e privadas, NAT Gateways).
-- Forma de provisionamento do banco de dados PostgreSQL (Amazon RDS vs PostgreSQL em container/EKS para ambiente de homologação).
-- Estratégia de gerenciamento de secrets no Kubernetes.
+- Estratégia final de gerenciamento e integração dos secrets no Kubernetes.
+- Detalhes do autoscaling dos Pods e dos nós do EKS.
+- Endpoints reais de liveness e readiness da API, quando a aplicação estiver disponível.

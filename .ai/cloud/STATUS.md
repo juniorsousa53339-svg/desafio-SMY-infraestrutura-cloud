@@ -12,7 +12,7 @@
 
 ## Etapa atual
 
-**Etapa 1 — Organização inicial**, concluída. O projeto está pronto para iniciar a **Etapa 2 — Estudo e definição da arquitetura**, após alinhamento com o usuário.
+**Etapa 2 — Estudo e definição da arquitetura**, em andamento. A arquitetura base da homologação foi definida e documentada. O diagrama visual ainda será elaborado no Excalidraw.
 
 ## O que já foi feito
 
@@ -29,11 +29,9 @@
 
 ## O que ainda não foi feito
 
-- Definição final da arquitetura AWS.
-- Decisão sobre VPC, sub-redes, zonas de disponibilidade e NAT Gateway.
-- Decisão sobre Amazon RDS PostgreSQL ou outra alternativa.
+- Diagrama visual da arquitetura no Excalidraw.
 - Código Terraform funcional.
-- Revisão final dos manifests Kubernetes com informações reais disponíveis.
+- Revisão final dos manifests Kubernetes com a arquitetura RDS e ALB.
 - Workflows funcionais do GitHub Actions.
 - Configuração completa de Prometheus e Grafana.
 - Guia final de aplicação e validação.
@@ -44,7 +42,15 @@
 
 - A solução será apenas proposta/documentada; não haverá deploy real obrigatório.
 - Não será desenvolvida uma API Java do zero.
-- EKS, Terraform, Kubernetes, PostgreSQL, Prometheus e Grafana fazem parte do escopo técnico.
+- A API será executada em Pods no Amazon EKS.
+- A entrada externa será feita por Application Load Balancer e Ingress.
+- Os nós do EKS ficarão em sub-redes privadas dentro de uma VPC com duas Availability Zones.
+- O banco será Amazon RDS PostgreSQL em sub-redes privadas.
+- A homologação usará uma NAT Gateway e RDS Single-AZ para reduzir custos.
+- ECR será usado para armazenar a imagem da aplicação.
+- GitHub Actions será usado no fluxo de entrega.
+- Prometheus e Grafana serão executados no EKS.
+- Terraform, Kubernetes, PostgreSQL, Prometheus e Grafana fazem parte do escopo técnico.
 - A implementação será feita por etapas, com explicações e participação do usuário.
 - Nenhum commit ou push deve ser feito sem autorização explícita do usuário.
 
