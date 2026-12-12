@@ -1,7 +1,14 @@
+# =====================================================================
+# ARQUIVO: publicar-ecr.yml (GitHub Actions Workflow)
+# RESPONSABILIDADE: Automatizar o build da imagem Docker e enviá-la
+# com segurança para o repositório Amazon ECR utilizando OIDC (sem chaves fixas).
+# =====================================================================
+
 # Template de workflow. Para execução pelo GitHub, copie para .github/workflows/.
 # A publicação é manual e usa um environment protegido para exigir aprovação.
 name: Build e publicação no ECR
 
+# Disparado manualmente via interface do GitHub (workflow_dispatch) com confirmação obrigatória
 on:
   workflow_dispatch:
     inputs:
@@ -12,18 +19,18 @@ on:
 
 permissions:
   contents: read
-  id-token: write
+  id-token: write # Necessário para autenticação federada OIDC com a AWS (OpenID Connect)
 
 env:
   # Configurar em Settings > Secrets and variables > Actions > Variables.
   AWS_REGION: ${{ vars.AWS_REGION }}
   ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
-  IMAGE_TAG: ${{ github.sha }}
+  IMAGE_TAG: ${{ github.sha }} # Utiliza o hash do commit atual como tag imutável da imagem
 
 jobs:
   publicar:
     name: Construir e publicar imagem
-    if: ${{ inputs.confirmacao == 'PUBLICAR' }}
+    if: ${{ inputs.confirmacao == 'PUBLICAR' }} # Só executa se o usuário digitar exatamente PUBLICAR
     runs-on: ubuntu-latest
     # Criar este environment no GitHub e configurar required reviewers.
     # O nome do environment é apenas uma proteção do GitHub, não um ambiente AWS.
@@ -33,6 +40,7 @@ jobs:
       - name: Baixar o repositório
         uses: actions/checkout@v4
 
+      # Autenticação segura na AWS sem expor chaves de acesso de longo prazo (Secret Access Key)
       - name: Configurar credenciais AWS via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -42,7 +50,7 @@ jobs:
 
       - name: Autenticar no Amazon ECR
         id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
+        uses: aws-actions/amazon-ecr-login@v2 # Realiza o login do Docker no registro ECR da AWS
 
       - name: Construir e publicar imagem de exemplo
         env:
@@ -52,5 +60,5 @@ jobs:
             --file pipelines/github-actions/Dockerfile.exemplo \
             --tag "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" \
             .
-          docker push "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+          docker push "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" # Envia a imagem construída para o ECR
           echo "Imagem publicada com a tag imutável: $IMAGE_TAG"

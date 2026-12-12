@@ -1,16 +1,22 @@
+# =====================================================================
+# ARQUIVO: values.yaml (Grafana)
+# RESPONSABILIDADE: Configurar a implantação do Grafana via Helm Chart,
+# incluindo persistência de dados, credenciais de admin e conexão automática com o Prometheus.
+# =====================================================================
+
 # Valores iniciais para o chart grafana/grafana.
 # Proposta de homologação: o chart deve ser instalado dentro do EKS.
 # A senha não fica neste arquivo.
 
 service:
-  type: ClusterIP
+  type: ClusterIP # Serviço interno do Kubernetes
 
 persistence:
-  enabled: true
-  size: 2Gi
+  enabled: true # Mantém dashboards e configurações salvos mesmo se o pod reiniciar
+  size: 2Gi     # Tamanho do disco persistente
 
 admin:
-  existingSecret: grafana-admin
+  existingSecret: grafana-admin # Utiliza um Secret do Kubernetes para carregar usuário e senha com segurança
   userKey: admin-user
   passwordKey: admin-password
 
@@ -29,6 +35,6 @@ datasources:
       - name: Prometheus
         type: prometheus
         access: proxy
-        url: http://prometheus-server.monitoramento.svc.cluster.local
+        url: http://prometheus-server.monitoramento.svc.cluster.local # Aponta para o serviço do Prometheus dentro do cluster
         isDefault: true
         editable: false

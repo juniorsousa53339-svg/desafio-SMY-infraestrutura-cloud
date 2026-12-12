@@ -1,3 +1,10 @@
+# =====================================================================
+# ARQUIVO: variables.tf
+# RESPONSABILIDADE: Definir todas as variáveis de entrada utilizadas
+# pelos módulos Terraform, permitindo customizar redes, instâncias e banco.
+# RELACIONAMENTO: Utilizado por main.tf, rds.tf e alimentado por terraform.tfvars.
+# =====================================================================
+
 variable "aws_region" {
   description = "Região AWS onde a homologação será criada."
   type        = string
@@ -87,6 +94,7 @@ variable "rds_master_username" {
   type        = string
   default     = "app_admin"
 
+  # Validação para garantir que o nome de usuário atende aos requisitos da AWS
   validation {
     condition     = can(regex("^[a-zA-Z][a-zA-Z0-9_]{0,15}$", var.rds_master_username))
     error_message = "O usuário do RDS deve começar com uma letra e ter no máximo 16 caracteres alfanuméricos ou underscore."
@@ -96,8 +104,9 @@ variable "rds_master_username" {
 variable "rds_master_password" {
   description = "Senha do usuário administrador do RDS. Defina localmente ou por variável de ambiente; não versione esse valor."
   type        = string
-  sensitive   = true
+  sensitive   = true # Oculta a senha em logs de execução do Terraform por segurança
 
+  # Validação para garantir tamanho mínimo e máximo exigido pelo RDS
   validation {
     condition     = length(var.rds_master_password) >= 8 && length(var.rds_master_password) <= 41
     error_message = "A senha do RDS deve ter entre 8 e 41 caracteres."

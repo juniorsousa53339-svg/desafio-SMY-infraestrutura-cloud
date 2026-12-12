@@ -1,3 +1,10 @@
+# =====================================================================
+# ARQUIVO: deployment.yaml
+# RESPONSABILIDADE: Gerenciar o ciclo de vida dos Pods da API Java/Tomcat,
+# garantindo alta disponibilidade (réplicas), limites de recursos e health checks.
+# RELACIONAMENTO: Conectado ao Service (service.yaml), ConfigMap (configmap.yaml) e Secret (secret.example.yaml).
+# =====================================================================
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -6,7 +13,7 @@ metadata:
   labels:
     app: api-java-tomcat
 spec:
-  replicas: 2
+  replicas: 2 # Mantém 2 cópias (Pods) da API rodando simultaneamente para alta disponibilidade
   selector:
     matchLabels:
       app: api-java-tomcat
@@ -23,21 +30,23 @@ spec:
         - containerPort: 8080
           name: http
         resources:
-          # Valores dimensionados para o ambiente de homologação.
+          # Valores dimensionados para o ambiente de homologação (garantem QoS e evitam estouro de recursos).
           limits:
-            cpu: "500m"
-            memory: "512Mi"
+            cpu: "500m"   # Máximo de 0.5 vCPU que o container pode usar
+            memory: "512Mi" # Máximo de 512 Megabytes de RAM
           requests:
-            cpu: "200m"
-            memory: "256Mi"
+            cpu: "200m"   # Garantia mínima de 0.2 vCPU reservada pelo Kubernetes
+            memory: "256Mi" # Garantia mínima de 256 Megabytes de RAM
         livenessProbe:
+          # Verifica se a aplicação está travada. Se falhar, o Kubernetes reinicia o container automaticamente.
           httpGet:
             # Endpoint de exemplo; ajustar quando a API real estiver disponível.
             path: /
             port: http
-          initialDelaySeconds: 30
-          periodSeconds: 10
+          initialDelaySeconds: 30 # Tempo de espera para a aplicação iniciar antes de começar os testes
+          periodSeconds: 10       # Intervalo entre as verificações
         readinessProbe:
+          # Verifica se a aplicação está pronta para receber tráfego. Se falhar, o Load Balancer para de enviar requisições.
           httpGet:
             # Endpoint de exemplo; ajustar quando a API real estiver disponível.
             path: /
@@ -45,6 +54,7 @@ spec:
           initialDelaySeconds: 15
           periodSeconds: 5
         envFrom:
+        # Injeta variáveis de ambiente automaticamente a partir do ConfigMap e do Secret
         - configMapRef:
             name: app-config
         - secretRef:

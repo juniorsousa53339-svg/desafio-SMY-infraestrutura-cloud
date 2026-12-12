@@ -1,7 +1,14 @@
+# =====================================================================
+# ARQUIVO: validacao.yml (GitHub Actions Workflow)
+# RESPONSABILIDADE: Automatizar a validação de sintaxe e formatação do Terraform
+# e dos manifests do Kubernetes a cada alteração no repositório.
+# =====================================================================
+
 # Template de workflow. Para execução pelo GitHub, copie para .github/workflows/.
 # Este arquivo não usa credenciais AWS e não faz deploy.
 name: Validação
 
+# Eventos que disparan o pipeline automaticamente
 on:
   push:
     branches: [main, master]
@@ -14,11 +21,11 @@ permissions:
 jobs:
   validar:
     name: Terraform e Kubernetes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest # Executa em máquina virtual Linux fornecida pelo GitHub
 
     steps:
       - name: Baixar o repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4 # Baixa o código do projeto para o ambiente de execução
 
       # A action instala o Terraform no runner. Assim a validação é executada
       # somente em um ambiente que possui a ferramenta disponível, sem exigir
@@ -30,15 +37,15 @@ jobs:
 
       - name: Verificar formatação Terraform
         working-directory: infraestrutura/terraform
-        run: terraform fmt -check -recursive
+        run: terraform fmt -check -recursive # Garante que os arquivos `.tf` estão formatados corretamente
 
       - name: Inicializar Terraform sem backend
         working-directory: infraestrutura/terraform/environments/homologacao
-        run: terraform init -backend=false -input=false
+        run: terraform init -backend=false -input=false # Inicializa sem conectar a um backend remoto (estado)
 
       - name: Validar configuração Terraform
         working-directory: infraestrutura/terraform/environments/homologacao
-        run: terraform validate
+        run: terraform validate # Verifica erros de sintaxe e referências nos códigos Terraform
 
       # O kubeconform valida os YAMLs offline, sem consultar um API Server.
       # Isso verifica a estrutura contra os schemas Kubernetes, mas não substitui

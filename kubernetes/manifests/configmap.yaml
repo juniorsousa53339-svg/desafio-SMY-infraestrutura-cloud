@@ -1,13 +1,20 @@
+# =====================================================================
+# ARQUIVO: configmap.yaml
+# RESPONSABILIDADE: Armazenar configurações não confidenciais (variáveis de ambiente)
+# injetadas na aplicação Java em execução nos Pods.
+# RELACIONAMENTO: Injetado no Deployment (deployment.yaml) da aplicação.
+# =====================================================================
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: app-config
   namespace: homologacao
 data:
-  SPRING_PROFILES_ACTIVE: "homologacao"
-  SERVER_PORT: "8080"
+  SPRING_PROFILES_ACTIVE: "homologacao" # Ativa o perfil de homologação na aplicação Spring Boot/Java
+  SERVER_PORT: "8080"                   # Porta em que o Tomcat/Spring escuta as requisições internas
   # Substituir pelo endpoint DNS privado do Amazon RDS antes da aplicação.
   DB_HOST: "REPLACE_WITH_RDS_ENDPOINT"
-  DB_PORT: "5432"
+  DB_PORT: "5432"                       # Porta padrão do PostgreSQL
   # Substituir pelo nome do banco criado no Amazon RDS.
   DB_NAME: "REPLACE_WITH_RDS_DATABASE_NAME"

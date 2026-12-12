@@ -1,20 +1,26 @@
+# =====================================================================
+# ARQUIVO: values.yaml (Prometheus)
+# RESPONSABILIDADE: Configurar os parâmetros de implantação do Prometheus via Helm Chart,
+# definindo retenção de dados, armazenamento persistente e alvos de coleta (Scrape Configs).
+# =====================================================================
+
 # Valores iniciais para o chart prometheus-community/prometheus.
 # Proposta de homologação: o chart deve ser instalado dentro do EKS.
 # Não representa uma instalação já executada.
 
 server:
-  retention: 7d
+  retention: 7d # Retém as métricas coletadas por 7 dias
   persistentVolume:
-    enabled: true
-    size: 8Gi
+    enabled: true # Habilita volume persistente para salvar as métricas no disco da AWS
+    size: 8Gi     # Tamanho do disco alocado para o Prometheus
   service:
-    type: ClusterIP
+    type: ClusterIP # Serviço interno acessível apenas dentro do cluster
 
 serverFiles:
   prometheus.yml:
     global:
-      scrape_interval: 30s
-      evaluation_interval: 30s
+      scrape_interval: 30s    # Intervalo em que o Prometheus coleta métricas dos alvos (30 segundos)
+      evaluation_interval: 30s # Intervalo de avaliação de regras de alerta
     rule_files:
       - /etc/config/recording_rules.yml
       - /etc/config/alerting_rules.yml

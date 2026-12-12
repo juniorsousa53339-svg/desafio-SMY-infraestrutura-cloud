@@ -1,7 +1,14 @@
+# =====================================================================
+# ARQUIVO: Dockerfile.exemplo
+# RESPONSABILIDADE: Definir as instruções de construção (build) de uma imagem
+# Docker baseada em Apache Tomcat e Java para testes e homologação didática.
+# RELACIONAMENTO: Utilizado pela pipeline de CI/CD (publicar-ecr.yml).
+# =====================================================================
+
 # Imagem representativa para o desafio; não contém a API real.
-FROM tomcat:9.0-jdk17-temurin
+FROM tomcat:9.0-jdk17-temurin # Utiliza imagem oficial do Tomcat com JDK 17 (Eclipse Temurin)
 
 LABEL org.opencontainers.image.title="api-java-tomcat-exemplo" \
       org.opencontainers.image.description="Imagem didática de homologação para o desafio"
 
-EXPOSE 8080
+EXPOSE 8080 # Documenta que a aplicação escuta na porta 8080 internamente

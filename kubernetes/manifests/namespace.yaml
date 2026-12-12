@@ -1,7 +1,14 @@
+# =====================================================================
+# ARQUIVO: namespace.yaml
+# RESPONSABILIDADE: Criar o Namespace isolado 'homologacao' no Kubernetes.
+# O namespace funciona como um "espaço de nomes" lógico que separa os recursos
+# da aplicação de outros ambientes ou serviços do cluster EKS.
+# =====================================================================
+
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: homologacao
+  name: homologacao # Nome do ambiente isolado dentro do cluster
   labels:
     environment: homologacao
     project: desafio-esmy

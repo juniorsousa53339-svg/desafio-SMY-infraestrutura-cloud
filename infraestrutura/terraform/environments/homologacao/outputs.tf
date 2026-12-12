@@ -1,3 +1,10 @@
+# =====================================================================
+# ARQUIVO: outputs.tf
+# RESPONSABILIDADE: Exibir informações importantes após o provisionamento
+# (como o ID da VPC, endpoints do EKS, RDS e repositório ECR).
+# RELACIONAMENTO: Coleta dados dos recursos criados em main.tf, rds.tf e ecr.tf.
+# =====================================================================
+
 output "vpc_id" {
   description = "ID da VPC de homologação."
   value       = module.vpc.vpc_id

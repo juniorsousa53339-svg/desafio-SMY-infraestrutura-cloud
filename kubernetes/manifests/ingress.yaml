@@ -1,3 +1,10 @@
+# =====================================================================
+# ARQUIVO: ingress.yaml
+# RESPONSABILIDADE: Configurar o roteamento de tráfego externo para dentro
+# do cluster, provisionando um Application Load Balancer (ALB) da AWS.
+# RELACIONAMENTO: Conectado ao Service (service.yaml).
+# =====================================================================
+
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -6,14 +13,14 @@ metadata:
   labels:
     app: api-java-tomcat
   annotations:
-    # O AWS Load Balancer Controller deve estar instalado no cluster.
-    alb.ingress.kubernetes.io/scheme: internet-facing
-    alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    # Anotações para o AWS Load Balancer Controller provisionar o ALB na AWS
+    alb.ingress.kubernetes.io/scheme: internet-facing # Torna o Load Balancer acessível publicamente pela internet
+    alb.ingress.kubernetes.io/target-type: ip         # Roteia o tráfego diretamente para os IPs dos Pods
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]' # Ouve requisições HTTP na porta 80
     # Endpoint de health check de exemplo; ajustar junto com a API real.
     alb.ingress.kubernetes.io/healthcheck-path: /
 spec:
-  ingressClassName: alb
+  ingressClassName: alb # Utiliza o controlador ALB da AWS
   rules:
   - http:
       paths:
@@ -21,6 +28,6 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-java-tomcat-svc
+            name: api-java-tomcat-svc # Direciona o tráfego para o Service interno
             port:
               name: http

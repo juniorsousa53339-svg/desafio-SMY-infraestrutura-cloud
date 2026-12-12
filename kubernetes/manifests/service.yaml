@@ -1,3 +1,10 @@
+# =====================================================================
+# ARQUIVO: service.yaml
+# RESPONSABILIDADE: Criar um ponto de acesso interno (Service ClusterIP)
+# para direcionar tráfego de forma balanceada entre os Pods da API Java.
+# RELACIONAMENTO: Conectado ao Deployment (deployment.yaml) e ao Ingress (ingress.yaml).
+# =====================================================================
+
 apiVersion: v1
 kind: Service
 metadata:
@@ -6,11 +13,11 @@ metadata:
   labels:
     app: api-java-tomcat
 spec:
-  type: ClusterIP
+  type: ClusterIP # Tipo interno: expõe o serviço apenas dentro do cluster Kubernetes
   ports:
-  - port: 80
-    targetPort: 8080
+  - port: 80       # Porta em que o serviço escuta internamente
+    targetPort: 8080 # Porta para a qual o tráfego é encaminhado nos Pods (porta do Tomcat)
     protocol: TCP
     name: http
   selector:
-    app: api-java-tomcat
+    app: api-java-tomcat # Seleciona os pods que possuem esta label para fazer o balanceamento de carga

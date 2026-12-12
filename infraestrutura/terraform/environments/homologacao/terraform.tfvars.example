@@ -1,3 +1,10 @@
+# =====================================================================
+# ARQUIVO: terraform.tfvars.example
+# RESPONSABILIDADE: Servir como modelo de exemplo para preenchimento
+# de variáveis locais do Terraform (como regiões, blocos de IP e senhas).
+# RELACIONAMENTO: Copiado para 'terraform.tfvars' pelo usuário durante a execução local.
+# =====================================================================
+
 # Copie este arquivo para terraform.tfvars somente em um ambiente local.
 # Não coloque credenciais AWS neste arquivo e não o versione.
 
